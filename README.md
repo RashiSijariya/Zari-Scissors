@@ -1,5 +1,7 @@
 # Zari & Scissors — AI Front-Desk Receptionist & Lead Capture MVP
 
+https://rashisijariya.github.io/Zari-Scissors/
+
 A full-stack AI Receptionist and Front-Desk Operations MVP built for **Zari & Scissors — Hair, Skin & Bridal Studio** (Limbodhi, Indore | Front Desk & WhatsApp: `+91 93404 08903`).
 
 ---
