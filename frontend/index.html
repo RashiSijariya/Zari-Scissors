@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zari & Scissors — Hair, Skin & Bridal Studio | AI Receptionist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">Z&S</div>
+        <div>
+          <h1 class="brand-title">Zari & Scissors — Hair, Skin & Bridal Studio</h1>
+          <p class="brand-sub">Limbodhi, Indore • Desk & WhatsApp: <strong>+91 93404 08903</strong></p>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Workspace navigation">
+        <button class="tab-btn active" data-tab="receptionist">1. AI Receptionist (Chat & Voice)</button>
+        <button class="tab-btn" data-tab="dashboard">2. Owner Dashboard & Leads <span id="leadBadge" class="badge">3</span></button>
+        <button class="tab-btn" data-tab="kb">3. FAQ Knowledge Base & Guardrails</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- TAB 1: AI RECEPTIONIST -->
+    <section id="tab-receptionist" class="tab-panel active">
+      <div class="grid-two">
+        <!-- Chat & Voice Column -->
+        <div class="card chat-card">
+          <div class="card-header">
+            <div>
+              <span class="status-pill"><span class="dot"></span> Ananya • Virtual Front Desk Online</span>
+              <h2 class="card-title">Customer Concierge</h2>
+            </div>
+            <div class="mode-toggle">
+              <button id="modeChatBtn" class="mode-btn active">Web Chat</button>
+              <button id="modeVoiceBtn" class="mode-btn">Simulated Call</button>
+            </div>
+          </div>
+
+          <div id="voiceBanner" class="voice-banner hidden">
+            <div>
+              <strong>Simulated Phone Call Active (+91 93404 08903)</strong>
+              <p>IVR Transcript & Speech-to-Text Preview Mode</p>
+            </div>
+            <span class="call-timer" id="callTimer">00:14</span>
+          </div>
+
+          <div class="quick-prompts">
+            <span class="qp-label">Try asking:</span>
+            <button class="chip" data-q="What are your salon timings and location?">Timings & Location</button>
+            <button class="chip" data-q="How much is a haircut and blowdry?">Haircut Price</button>
+            <button class="chip" data-q="Do you offer bridal makeup packages and trials?">Bridal Makeup</button>
+            <button class="chip" data-q="What ratio of 30 volume developer should I mix at home?">Guardrail Test</button>
+            <button class="chip" data-q="My box dye turned orange right before my sangeet tonight!">Urgent Escalation</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages"></div>
+
+          <!-- Inline Lead Capture Drawer -->
+          <div id="leadDrawer" class="lead-drawer hidden">
+            <div class="lead-drawer-head">
+              <strong>Book Callback / Send Summary to Studio Owner</strong>
+              <button id="closeLeadDrawer" class="icon-btn" aria-label="Close form">✕</button>
+            </div>
+            <form id="leadForm" class="lead-form">
+              <div class="form-row">
+                <input type="text" id="callerName" placeholder="Your Full Name (e.g., Riya Verma)" required />
+                <input type="tel" id="callerPhone" placeholder="Mobile / WhatsApp (+91 XXXXX XXXXX)" required />
+              </div>
+              <div class="form-row">
+                <select id="callerService">
+                  <option value="Haircut & Styling">Haircut & Styling</option>
+                  <option value="Global Colour / Balayage">Global Colour / Balayage</option>
+                  <option value="Keratin / Hair Botox">Keratin / Hair Botox</option>
+                  <option value="HydraFacial / Skin Care">HydraFacial / Skin Care</option>
+                  <option value="Bridal / Party Makeup">Bridal / Party Makeup</option>
+                  <option value="Urgent Color Correction">Urgent Color Correction</option>
+                </select>
+                <input type="text" id="callerTime" placeholder="Preferred Day / Time (e.g., Sat 4 PM)" />
+              </div>
+              <label class="consent-box">
+                <input type="checkbox" id="callerConsent" required />
+                <span>I consent to Zari & Scissors contacting me via WhatsApp/Call at this number and sharing my inquiry summary with the studio owner.</span>
+              </label>
+              <button type="submit" class="btn-primary">Confirm & Notify Studio Owner</button>
+            </form>
+          </div>
+
+          <form id="chatForm" class="chat-input-row">
+            <input type="text" id="userInput" placeholder="Ask Ananya about services, ₹ pricing, bridal packages, or timings..." autocomplete="off" required />
+            <button type="button" id="openLeadBtn" class="btn-secondary" title="Open callback form">Book Callback</button>
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+        </div>
+
+        <!-- Telemetry Column -->
+        <aside class="card telemetry-card">
+          <div class="card-header">
+            <div>
+              <span class="mono-label">DECISION ENGINE TELEMETRY</span>
+              <h2 class="card-title">Live Routing & Guardrail Inspector</h2>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="tele-box">
+              <span class="tele-label">Routing Action</span>
+              <strong id="teleAction" class="tele-val tag-sage">READY</strong>
+            </div>
+            <div class="tele-box">
+              <span class="tele-label">Matched Rule / ID</span>
+              <strong id="teleMatchId" class="tele-val mono">—</strong>
+            </div>
+            <div class="tele-box">
+              <span class="tele-label">Confidence Score</span>
+              <strong id="teleScore" class="tele-val mono">0.00</strong>
+            </div>
+            <div class="tele-box">
+              <span class="tele-label">Escalation Required</span>
+              <strong id="teleEscalation" class="tele-val">No</strong>
+            </div>
+          </div>
+
+          <div class="tele-detail">
+            <span class="tele-label">NLU Token & Intent Trace</span>
+            <pre id="teleTrace" class="code-box">Waiting for customer message...</pre>
+          </div>
+
+          <div id="whatsappPreviewBox" class="wa-preview hidden">
+            <div class="wa-head">
+              <span>Owner WhatsApp Lead Dispatch (+91 93404 08903)</span>
+              <button id="copyWaBtn" class="btn-mini">Copy</button>
+            </div>
+            <pre id="waPayload" class="wa-body"></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: OWNER DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span>Total Conversations</span>
+          <strong id="kpiChats">18</strong>
+        </div>
+        <div class="kpi-card">
+          <span>FAQ Auto-Resolution</span>
+          <strong id="kpiResolved">83%</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Verified Leads Captured</span>
+          <strong id="kpiLeads">3</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Unanswered Gap Queries</span>
+          <strong id="kpiGaps">2</strong>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Captured Customer Leads (Consent Verified)</h2>
+            <button id="exportCsvBtn" class="btn-secondary">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Service & Slot</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Unanswered Questions Gap Log</h2>
+          </div>
+          <p class="muted-note">Out-of-scope queries logged for owner review so you can expand the verified FAQ handbook.</p>
+          <ul id="unansweredList" class="gap-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KNOWLEDGE BASE & GUARDRAILS -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="grid-two">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Verified Salon FAQs (<span id="faqCount">0</span> Approved)</h2>
+          </div>
+          <form id="addFaqForm" class="faq-add-form">
+            <input type="text" id="newFaqQ" placeholder="New FAQ Question (e.g., Do you offer Kerastase hair spa?)" required />
+            <input type="text" id="newFaqA" placeholder="Approved Answer with ₹ pricing..." required />
+            <input type="text" id="newFaqKw" placeholder="Keywords (comma-separated: kerastase, spa, ritual)" required />
+            <button type="submit" class="btn-primary">Add to Live Knowledge Base</button>
+          </form>
+          <div id="faqListContainer" class="kb-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Strict "Must Not Answer" Guardrails</h2>
+          </div>
+          <p class="muted-note">Queries matching these boundaries are blocked from AI generation and routed to human staff at <strong>+91 93404 08903</strong>.</p>
+          <div id="guardrailListContainer" class="kb-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
